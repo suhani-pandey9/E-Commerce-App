@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Mobile E‑Commerce </title>
+  <style>
+    :root{
+      --primary:#6C5CE7; 
+      --primary-d:#4C3FB3;
+      --accent:#00D1B2; 
+      --success:#10B981;
+      --warning:#F59E0B;
+      --danger:#EF4444;
+      --surface:#0F172A; 
+      --card:#111827;
+      --text:#FFFFFF;
+      --muted:#9CA3AF;
+      --border:#1F2937;
+      --shadow: 0 8px 24px rgba(0,0,0,.25);
+      --radius: 18px;
+    }
+    *{
+        box-sizing:border-box;
+        -webkit-tap-highlight-color:transparent
+    }
+    html,body{
+        height:100%;
+        margin:0;
+        font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+        background:var(--surface);
+        color:var(--text)
+    }
+    a{
+        color:inherit;
+        text-decoration:none}
+    .app{
+        max-width:520px;
+        margin:0 auto;
+        min-height:100%;
+        display:flex;
+        flex-direction:column
+    }
+    header{
+        position:sticky;
+        top:0;
+        background:linear-gradient(180deg, #0F172A 0%, #0F172Acc 100%);
+        backdrop-filter:saturate(150%) blur(8px);
+        z-index:10;
+        border-bottom:1px solid var(--border)
+    }
+    .topbar{
+        display:flex;
+        align-items:center;
+        gap:8px;
+        padding:12px 16px
+    }
+    .brand{font-weight:800;
+        letter-spacing:.3px
+    }
+    .spacer{
+        flex:1
+    }
+
+    .search{
+        display:flex;
+        gap:8px;
+        padding:0 16px 12px
+    }
+    .input{
+        flex:1;
+        background:var(--card);
+        border:1px solid var(--border);
+        border-radius:14px;
+        padding:12px 14px;
+        color:var(--text);
+        outline:none
+    }
+    .input::placeholder{
+        color:var(--muted)
+    }
+
+    main{
+        flex:1;
+        padding:12px
+    }
+
+    .grid{
+        display:grid;
+        grid-template-columns:1fr;
+        gap:12px
+    }
+    .card{
+        background:var(--card);
+        border:1px solid var(--border);
+        border-radius:var(--radius);
+        overflow:hidden;
+        box-shadow:var(--shadow)
+    }
+    .card img{
+        width:100%;
+        height:180px;
+        object-fit:cover;
+        display:block
+    }
+    .p12{
+        padding:12px
+    }
+    .row{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:8px
+    }
+    .title{
+        font-weight:800;
+        font-size:16px;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis
+    }
+    .price{
+        color:var(--accent);
+        font-weight:800
+    }
+
+    .btn{
+        appearance:none;
+        border:none;
+        border-radius:16px;
+        padding:12px 16px;
+        font-weight:700;
+        color:white;
+        background:var(--primary);
+        width:100%;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:8px;
+        transition:.15s transform,.2s opacity,.2s background
+    }
+    .btn:active{
+        transform:scale(.98);
+        opacity:.9
+    }
+    .btn:hover{
+        filter:brightness(1.05)
+    }
+    .btn.outline{
+        background:transparent;
+        border:2px solid var(--primary);
+        color:var(--primary)
+    }
+    .btn.danger{
+        background:var(--danger)
+    }
+    .btn.success{
+        background:var(--success)
+    }
+    .btn.warn{
+        background:var(--warning)
+    }
+    .chip{
+        position:absolute;
+        top:10px;
+        right:10px;
+        background:var(--primary);
+        padding:6px 10px;
+        border-radius:999px;
+         font-size:12px;
+        font-weight:700
+    }
+
+    .tabs{
+        display:flex;
+        gap:8px;
+        padding:12px
+    }
+    .tab{
+        flex:1;
+        text-align:center;
+        padding:12px;
+        border-radius:14px;
+        background:var(--card);
+        border:1px solid var(--border);
+        font-weight:700
+    }
+    .tab.active{
+        background:var(--primary);
+        border-color:transparent
+    }
+
+    .section-title{
+        font-size:20px;
+        font-weight:800;
+        margin:12px 0
+    }
+
+    /* Bottom nav */
+    nav.bottom{
+        position:sticky;
+        bottom:0;
+        background:#0F172Af7;
+        border-top:1px solid var(--border);
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:6px;padding:8px
+    }
+    .navbtn{
+        background:var(--card);
+        border:1px solid var(--border);
+        border-radius:14px;
+        padding:10px 6px;
+        text-align:center;
+        font-size:12px
+    }
+    .navbtn.active{
+        background:var(--primary)
+    }
+
+    
+    .auth-wrap{
+        padding:20px
+    }
+    .logo{
+        font-size:28px;
+        font-weight:900;
+        margin-bottom:8px
+    }
+    .muted{
+        color:var(--muted);
+        font-size:13px
+    }
+    .stack{
+        display:flex;
+        flex-direction:column;
+        gap:10px
+    }
+
+    /* Lists */
+    .list{
+        display:flex;
+        flex-direction:column;
+        gap:10px
+    }
+    .list-item{
+        background:var(--card);
+        border:1px solid var(--border);
+        border-radius:14px;
+        padding:12px
+    }
+
+    /* Forms */
+    label{
+        font-size:13px;
+        color:var(--muted);
+        margin-bottom:6px;
+        display:block
+    }
+    .field{
+        background:var(--card);
+        border:1px solid var(--border);
+        border-radius:14px;
+        padding:12px;
+        color:var(--text);
+        width:100%}
+
+    
+    .hidden{
+        display:none
+    }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <div class="topbar">
+      <div class="brand">🛍️ SwiftCart</div>
+      <div class="spacer"></div>
+      <button class="navbtn" onclick="go('#/cart')">Cart 🧺 (<span id="miniCartCount">0</span>)</button>
+      <button class="navbtn" onclick="go('#/profile')" id="miniProfileBtn">Profile</button>
+    </div>
+    <div class="search" id="searchBar">
+      <input class="input" id="q" placeholder="Search products" oninput="renderHome()" />
+      <button class="btn" style="width:auto" onclick="renderHome()">Search</button>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="bottom">
+    <button class="navbtn" id="tabHome" onclick="go('#/home')">Home</button>
+    <button class="navbtn" id="tabOrders" onclick="go('#/orders')">Orders</button>
+    <button class="navbtn" id="tabSeller" onclick="go('#/seller')">Seller</button>
+    <button class="navbtn" id="tabProfile" onclick="go('#/profile')">Profile</button>
+  </nav>
+</div>
+
+<script>
+/* ======= Tiny Store (localStorage) ======= */
+const store = {
+  get k(){ return 'swiftcart_state_v1'; },
+  load(){ try{ return JSON.parse(localStorage.getItem(this.k)) || {}; }catch{ return {}; } },
+  save(s){ localStorage.setItem(this.k, JSON.stringify(s)); },
+  set(path, value){ const s=this.load(); s[path]=value; this.save(s); },
+  get(path, fallback){ const s=this.load(); return (path in s)? s[path] : fallback; }
+};
+
+/* ======= Seed Data ======= */
+if(!store.get('products')){
+  store.set('products', [
+    {id:cid(), title:'Wireless Headphones', price:1999, currency:'INR', category:'Audio', stock:12, images:['https://images.unsplash.com/photo-1518442256262-c65b67df5c21?q=80&w=1200&auto=format&fit=crop'], description:'Over‑ear, noise isolation, 30h battery', createdAt:Date.now()},
+    {id:cid(), title:'Smart Watch', price:2499, currency:'INR', category:'Wearables', stock:20, images:['https://images.unsplash.com/photo-1518544801976-3e188b5ea36e?q=80&w=1200&auto=format&fit=crop'], description:'Health tracking + notifications', createdAt:Date.now()-10000},
+    {id:cid(), title:'Running Shoes', price:1799, currency:'INR', category:'Sports', stock:15, images:['https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop'], description:'Lightweight, breathable, grippy', createdAt:Date.now()-20000},
+  ]);
+}
+if(!store.get('users')){ store.set('users', []); }
+if(!store.get('orders')){ store.set('orders', []); }
+if(!store.get('currentUser')){ store.set('currentUser', null); }
+if(!store.get('cart')){ store.set('cart', []); }
+
+/* ======= Utilities ======= */
+function cid(){ return Math.random().toString(36).slice(2,10); }
+function go(hash){ location.hash = hash; }
+function money(n){ return '₹'+Number(n).toFixed(2); }
+function byId(id){ return document.getElementById(id); }
+function setActiveTab(){
+  const tabs=['Home','Orders','Seller','Profile'];
+  tabs.forEach(t=> byId('tab'+t).classList.remove('active'));
+  const route=(location.hash||'#/home').split('?')[0];
+  if(route.startsWith('#/home')) byId('tabHome').classList.add('active');
+  else if(route.startsWith('#/orders')) byId('tabOrders').classList.add('active');
+  else if(route.startsWith('#/seller')) byId('tabSeller').classList.add('active');
+  else byId('tabProfile').classList.add('active');
+}
+function requireAuth(){
+  const u = store.get('currentUser', null);
+  if(!u){ alert('Please login first'); go('#/login'); return null; }
+  return u;
+}
+
+/* ======= Renderers ======= */
+function render(){
+  setActiveTab();
+  const route = (location.hash || '#/home');
+  byId('searchBar').classList.toggle('hidden', !route.startsWith('#/home'));
+  if(route.startsWith('#/home')) return renderHome();
+  if(route.startsWith('#/product/')) return renderProduct(route.split('/')[2]);
+  if(route.startsWith('#/cart')) return renderCart();
+  if(route.startsWith('#/checkout')) return renderCheckout();
+  if(route.startsWith('#/orders')) return renderOrders();
+  if(route.startsWith('#/seller')) return renderSeller();
+  if(route.startsWith('#/profile')) return renderProfile();
+  if(route.startsWith('#/login')) return renderLogin();
+  if(route.startsWith('#/signup')) return renderSignup();
+  return renderHome();
+}
+
+function renderHome(){
+  const q = (byId('q').value||'').toLowerCase();
+  const items = store.get('products', []).filter(p=> p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+  const html = [
+    `<div class="grid">`,
+    ...items.map(p=>`
+      <div class="card" onclick="go('#/product/${p.id}')">
+        <div style="position:relative">
+          <img src="${p.images[0]}" alt="${p.title}"/>
+          <div class="chip">${p.category}</div>
+        </div>
+        <div class="p12">
+          <div class="row"><div class="title">${p.title}</div><div class="price">${money(p.price)}</div></div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn" onclick="event.stopPropagation(); addToCart('${p.id}')">Add to Cart</button>
+            <button class="btn outline" onclick="event.stopPropagation(); buyNow('${p.id}')">Buy Now</button>
+          </div>
+        </div>
+      </div>`)
+    ,`</div>`
+  ].join('');
+  byId('view').innerHTML = html || `<p class="muted">No products found.</p>`;
+  updateMiniCart();
+}
+
+function renderProduct(id){
+  const p = store.get('products', []).find(x=>x.id===id);
+  if(!p){ byId('view').innerHTML='<p>Product not found</p>'; return; }
+  byId('view').innerHTML = `
+    <div class="card">
+      <img src="${p.images[0]}" alt="${p.title}">
+      <div class="p12">
+        <div class="section-title">${p.title}</div>
+        <div class="muted">${p.category}</div>
+        <p style="margin:10px 0">${p.description}</p>
+        <div class="row">
+          <div class="price" style="font-size:22px">${money(p.price)}</div>
+          <div class="muted">Stock: ${p.stock}</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn" onclick="addToCart('${p.id}')">Add to Cart</button>
+          <button class="btn outline" onclick="buyNow('${p.id}')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  `;
+  updateMiniCart();
+}
+
+function renderCart(){
+  const cart = store.get('cart', []);
+  const products = store.get('products', []);
+  const rows = cart.map(it=>{
+    const p = products.find(x=>x.id===it.id); if(!p) return '';
+    return `<div class="list-item row"><div style="flex:1">${p.title}<div class="muted">Qty: ${it.qty}</div></div><div>${money(p.price*it.qty)}</div><button class="btn danger" style="width:auto" onclick="removeFromCart('${p.id}')">Remove</button></div>`
+  }).join('');
+  const total = cart.reduce((sum,it)=>{ const p=products.find(x=>x.id===it.id); return sum + (p?p.price*it.qty:0); },0);
+  byId('view').innerHTML = `
+    <div class="section-title">Your Cart</div>
+    <div class="list">${rows || '<div class="muted">Cart is empty</div>'}</div>
+    <div class="row" style="margin:14px 0"><div>Total</div><div class="price">${money(total)}</div></div>
+    <button class="btn ${total? '':'outline'}" ${total? '' : 'disabled'} onclick="go('#/checkout')">Proceed to Checkout</button>
+  `;
+  updateMiniCart();
+}
+
+function renderCheckout(){
+  const user = requireAuth(); if(!user) return;
+  const products = store.get('products', []);
+  const cart = store.get('cart', []);
+  const total = cart.reduce((sum,it)=>{ const p=products.find(x=>x.id===it.id); return sum + (p?p.price*it.qty:0); },0);
+  byId('view').innerHTML = `
+    <div class="section-title">Checkout</div>
+    <div class="list">
+      <div class="list-item">
+        <label>Name</label>
+        <input class="field" id="ship_name" value="${user.name||''}" />
+        <label>Phone</label>
+        <input class="field" id="ship_phone" value="${user.phone||''}" />
+        <label>Address</label>
+        <textarea class="field" id="ship_addr" rows="2">${user.address||''}</textarea>
+        <label>Pincode</label>
+        <input class="field" id="ship_pin" value="${user.pincode||''}" />
+      </div>
+      <div class="list-item row"><div>Payable</div><div class="price">${money(total)}</div></div>
+    </div>
+    <div class="stack" style="margin-top:12px">
+      <button class="btn" onclick="simulatePayment('razorpay')">Pay with Razorpay</button>
+      <button class="btn outline" onclick="simulatePayment('stripe')">Pay with Stripe</button>
+    </div>
+  `;
+}
+
+function renderOrders(){
+  const user = requireAuth(); if(!user) return;
+  const orders = store.get('orders', []).filter(o=>o.userId===user.id).sort((a,b)=>b.createdAt-a.createdAt);
+  const products = store.get('products', []);
+  const html = orders.map(o=>{
+    const lines = o.items.map(it=>{
+      const p = products.find(x=>x.id===it.productId); return `<div class="row"><div>${p? p.title : 'Item'}</div><div>${it.qty} × ${money(it.price)}</div></div>`
+    }).join('');
+    return `<div class="list-item"><div class="row"><div><b>Order #${o.id.slice(0,6)}</b></div><div class="chip" style="position:static">${o.status}</div></div>${lines}<div class="row" style="margin-top:8px"><div>Total</div><div class="price">${money(o.amount)}</div></div></div>`
+  }).join('');
+  byId('view').innerHTML = `<div class="section-title">Orders</div><div class="list">${html || '<div class="muted">No orders yet</div>'}</div>`;
+}
+
+function renderSeller(){
+  const user = requireAuth(); if(!user) return;
+  const isSeller = user.role==='seller';
+  if(!isSeller){ byId('view').innerHTML = `<p class="muted">You are not a seller. <button class="btn" style="width:auto" onclick="becomeSeller()">Become Seller</button></p>`; return; }
+  const products = store.get('products', []).filter(p=>p.sellerId===user.id);
+  byId('view').innerHTML = `
+    <div class="tabs">
+      <div class="tab active">Listings</div>
+      <div class="tab" onclick="renderSellerOrders()">Orders</div>
+      <div class="tab" onclick="renderSellerAnalytics()">Analytics</div>
+    </div>
+    <div class="stack" style="padding:0 12px 12px">
+      <button class="btn" onclick="showAddProduct()">Add Product</button>
+    </div>
+    <div class="grid" id="sellerGrid"></div>
+  `;
+  const grid = byId('sellerGrid');
+  grid.innerHTML = products.map(p=>`
+    <div class="card">
+      <img src="${p.images[0]}"/>
+      <div class="p12">
+        <div class="row"><div class="title">${p.title}</div><div class="price">${money(p.price)}</div></div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn" style="width:auto" onclick="editProduct('${p.id}')">Edit</button>
+          <button class="btn danger" style="width:auto" onclick="deleteProduct('${p.id}')">Delete</button>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<div class="muted" style="padding:12px">No listings yet</div>';
+}
+
+function renderSellerOrders(){
+  const user = store.get('currentUser', null); if(!user) return;
+  const myOrders = store.get('orders', []).filter(o=> o.items.some(it=> getProduct(it.productId)?.sellerId===user.id));
+  byId('view').innerHTML = `
+    <div class="section-title">Seller Orders</div>
+    <div class="list">
+      ${myOrders.map(o=>`<div class="list-item row"><div>#${o.id.slice(0,6)}</div><div class="chip" style="position:static">${o.status}</div><button class="btn success" style="width:auto" onclick="advanceOrder('${o.id}')">Advance</button></div>`).join('') || '<div class="muted">No orders</div>'}
+    </div>
+    <button class="btn outline" style="margin-top:12px" onclick="renderSeller()">Back</button>
+  `;
+}
+
+function renderSellerAnalytics(){
+  const user = store.get('currentUser', null); if(!user) return;
+  const myOrders = store.get('orders', []).filter(o=> o.items.some(it=> getProduct(it.productId)?.sellerId===user.id && o.status!=='cancelled'));
+  const revenue = myOrders.reduce((s,o)=> s+o.amount, 0);
+  byId('view').innerHTML = `
+    <div class="section-title">Analytics</div>
+    <div class="list">
+      <div class="list-item row"><div>Total Orders</div><div class="price">${myOrders.length}</div></div>
+      <div class="list-item row"><div>Total Revenue</div><div class="price">${money(revenue)}</div></div>
+    </div>
+    <button class="btn outline" style="margin-top:12px" onclick="renderSeller()">Back</button>
+  `;
+}
+
+function renderProfile(){
+  const u = store.get('currentUser', null);
+  const isLogged = !!u;
+  byId('miniProfileBtn').textContent = isLogged? 'Logout' : 'Login';
+  byId('miniProfileBtn').onclick = isLogged? logout : ()=>go('#/login');
+  byId('view').innerHTML = isLogged ? `
+    <div class="section-title">Profile</div>
+    <div class="list">
+      <div class="list-item"><div><b>Name:</b> ${u.name||'-'}</div><div><b>Email:</b> ${u.email}</div><div><b>Role:</b> ${u.role||'buyer'}</div></div>
+      <div class="list-item">
+        <label>Address</label><textarea class="field" id="pf_addr" rows="2">${u.address||''}</textarea>
+        <label>Pincode</label><input class="field" id="pf_pin" value="${u.pincode||''}">
+        <label>Phone</label><input class="field" id="pf_phone" value="${u.phone||''}">
+        <button class="btn" style="margin-top:10px" onclick="saveProfile()">Save</button>
+      </div>
+      <button class="btn danger" onclick="logout()">Logout</button>
+    </div>
+  ` : `
+    <div class="auth-wrap">
+      <div class="logo">Welcome to SwiftCart</div>
+      <div class="muted">Login or create an account to continue.</div>
+      <div class="stack" style="margin-top:12px">
+        <button class="btn" onclick="go('#/login')">Log In</button>
+        <button class="btn outline" onclick="go('#/signup')">Create Account</button>
+      </div>
+    </div>`;
+}
+
+function renderLogin(){
+  byId('view').innerHTML = `
+    <div class="auth-wrap">
+      <div class="logo">Log In</div>
+      <label>Email</label>
+      <input class="field" id="li_email" placeholder="you@example.com">
+      <label>Password</label>
+      <input class="field" id="li_pass" type="password" placeholder="••••••••">
+      <button class="btn" style="margin-top:12px" onclick="doLogin()">Log In</button>
+      <button class="btn outline" style="margin-top:8px" onclick="go('#/signup')">Create Account</button>
+    </div>
+  `;
+}
+
+function renderSignup(){
+  byId('view').innerHTML = `
+    <div class="auth-wrap">
+      <div class="logo">Create Account</div>
+      <label>Name</label>
+      <input class="field" id="su_name" placeholder="Your name">
+      <label>Email</label>
+      <input class="field" id="su_email" placeholder="you@example.com">
+      <label>Password</label>
+      <input class="field" id="su_pass" type="password" placeholder="••••••••">
+      <button class="btn" style="margin-top:12px" onclick="doSignup()">Sign Up</button>
+      <button class="btn outline" style="margin-top:8px" onclick="go('#/login')">Back to Login</button>
+    </div>
+  `;
+}
+
+/* ======= Actions ======= */
+function addToCart(id){
+  const cart = store.get('cart', []);
+  const found = cart.find(x=>x.id===id);
+  if(found) found.qty++; else cart.push({id, qty:1});
+  store.set('cart', cart);
+  updateMiniCart();
+  alert('Added to cart');
+}
+function buyNow(id){ addToCart(id); go('#/checkout'); }
+function removeFromCart(id){
+  let cart = store.get('cart', []);
+  cart = cart.filter(x=>x.id!==id);
+  store.set('cart', cart); renderCart();
+}
+function updateMiniCart(){
+  const count = store.get('cart', []).reduce((s,x)=>s+x.qty,0);
+  byId('miniCartCount').textContent = count;
+}
+function simulatePayment(provider){
+  const user = store.get('currentUser', null); 
+  if(!user) 
+  return;
+  const products = store.get('products', []);
+  const cart = store.get('cart', []);
+  if(!cart.length){
+    alert('Cart is empty');
+     return; }
+  const items = cart.map(it=> ({
+     productId:it.id, qty:it.qty, price: (products.find(p=>p.id===it.id)||{}).price || 0 
+    }));
+  const amount = items.reduce((s,it)=> s + it.qty*it.price, 0);
+  const order = {
+     id:cid(), userId:user.id, items, amount, currency:'INR', status:'placed', provider, createdAt:Date.now() };
+  const orders = store.get('orders', []); 
+  orders.push(order); 
+  store.set('orders', orders);
+  store.set('cart', []);
+  alert('Payment success via '+provider.toUpperCase());
+  go('#/orders');
+}
+function saveProfile(){
+  const u = store.get('currentUser', null); if(!u) return;
+   u.address = byId('pf_addr').value;
+   u.pincode = byId('pf_pin').value; 
+   u.phone = byId('pf_phone').value;
+  const users = store.get('users', []);
+  const i = users.findIndex(x=>x.id===u.id); 
+  if(i>-1) users[i]=u; 
+  store.set('users', users); 
+  store.set('currentUser', u);
+  alert('Profile saved');
+}
+function becomeSeller(){
+  const u = store.get('currentUser', null); if(!u) return;
+  u.role = 'seller';
+  const users = store.get('users', []);
+  const i = users.findIndex(x=>x.id===u.id);
+   if(i>-1) users[i]=u; 
+   store.set('users', users); 
+   store.set('currentUser', u);
+  alert('You are now a seller');
+  renderSeller();
+}
+function showAddProduct(){
+  byId('view').innerHTML = `
+    <div class="section-title">Add Product</div>
+    <label>Title</label><input class="field" id="p_title">
+    <label>Price (INR)</label><input class="field" id="p_price" type="number">
+    <label>Category</label><input class="field" id="p_cat">
+    <label>Image URL</label><input class="field" id="p_img">
+    <label>Description</label><textarea class="field" id="p_desc" rows="3"></textarea>
+    <label>Stock</label><input class="field" id="p_stock" type="number" value="10">
+    <div class="stack" style="margin-top:10px">
+      <button class="btn" onclick="addProduct()">Save</button>
+      <button class="btn outline" onclick="renderSeller()">Cancel</button>
+    </div>
+  `;
+}
+function addProduct(){
+  const user = store.get('currentUser', null);
+   if(!user) 
+   return;
+  const p={
+  id:cid(), title:val('p_title'), price:Number(val('p_price')||0), currency:'INR', category:val('p_cat')||'Misc', images:[val('p_img')||'https://picsum.photos/1200/800'], description:val('p_desc')||'', stock:Number(val('p_stock')||0), sellerId:user.id, createdAt:Date.now() };
+  const arr = store.get('products', []); 
+  arr.unshift(p); 
+  store.set('products', arr);
+  alert('Product added');
+  renderSeller();
+}
+function editProduct(id){
+  const p = getProduct(id);
+   if(!p)
+   return;
+  byId('view').innerHTML = `
+    <div class="section-title">Edit Product</div>
+    <label>Title</label><input class="field" id="p_title" value="${p.title}">
+    <label>Price (INR)</label><input class="field" id="p_price" type="number" value="${p.price}">
+    <label>Category</label><input class="field" id="p_cat" value="${p.category}">
+    <label>Image URL</label><input class="field" id="p_img" value="${p.images[0]}">
+    <label>Description</label><textarea class="field" id="p_desc" rows="3">${p.description}</textarea>
+    <label>Stock</label><input class="field" id="p_stock" type="number" value="${p.stock}">
+    <div class="stack" style="margin-top:10px">
+      <button class="btn" onclick="saveProduct('${p.id}')">Save</button>
+      <button class="btn outline" onclick="renderSeller()">Cancel</button>
+    </div>
+  `;
+}
+function saveProduct(id){
+  const arr = store.get('products', []);
+  const i = arr.findIndex(x=>x.id===id); 
+  if(i<0) 
+  return;
+    arr[i].title=val('p_title');
+    arr[i].price=Number(val('p_price'));
+    arr[i].category=val('p_cat'); 
+    arr[i].images=[val('p_img')]; 
+    arr[i].description=val('p_desc');
+    arr[i].stock=Number(val('p_stock'));
+  store.set('products', arr); 
+  alert('Saved'); renderSeller();
+}
+function deleteProduct(id){
+  if(!confirm('Delete product?'))
+        return;
+ const arr = store.get('products', []).filter(x=>x.id!==id); 
+ store.set('products', arr); 
+ renderSeller();
+}
+function advanceOrder(id){
+  const flow=['placed','processing','shipped','delivered'];
+  const arr = store.get('orders', []);
+  const o = arr.find(x=>x.id===id);
+   if(!o) 
+   return;
+ const idx=flow.indexOf(o.status);
+  if(idx<flow.length-1) 
+  o.status=flow[idx+1];
+  store.set('orders', arr);
+  renderSellerOrders();
+}
+function getProduct(id){ 
+    return store.get('products', []).find(x=>x.id===id); 
+}
+function val(id){ 
+    return byId(id).value;
+ }
+
+
+function doSignup(){
+  const name=byId('su_name').value.trim(), email=byId('su_email').value.trim().toLowerCase(), pass=byId('su_pass').value;
+  if(!email || !pass)
+   return alert('Email & password required');
+  const users=store.get('users', []);
+   if(users.some(u=>u.email===email)) 
+   return alert('Email already registered');
+  const u={
+     id:cid(), name, email, pass, role:'buyer'
+   };
+  users.push(u);
+  store.set('users', users); 
+  store.set('currentUser', u); 
+  alert('Welcome, '+(name||'User'));
+   go('#/home');
+}
+function doLogin(){
+  const email=byId('li_email').value.trim().toLowerCase(), 
+  pass=byId('li_pass').value;
+  const user = store.get('users', []).find(u=>u.email===email && u.pass===pass);
+  if(!user)
+   return alert('Invalid credentials');
+  store.set('currentUser', user); 
+  alert('Logged in'); 
+  go('#/home');
+}
+function logout(){
+     store.set('currentUser', null); 
+     alert('Logged out');
+      renderProfile(); 
+    }
+
+/* ======= Init ======= */
+window.addEventListener('hashchange', render);
+window.addEventListener('load', ()=>{
+     if(!location.hash) go('#/home');
+     render(); 
+     });
+</script>
+</body>
+</html>
